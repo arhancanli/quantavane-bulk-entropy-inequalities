@@ -1,0 +1,201 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm,top=1.9cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,booktabs,array}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}\newcommand{\cut}{\operatorname{cut}}\newcommand{\bd}{\partial}
+\newcommand{\Ing}{\operatorname{Ing}}
+\emergencystretch=1.5em
+\title{\vspace{-8mm}Which entropy inequalities pass from bulk matter to the boundary?\\A finite criterion, three parties, and Ingleton's inequality}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, 24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Yifeng Li (doi:10.5281/zenodo.25553826, 23 December 2026, with proofs in Lean~4) refuted Conjectures~1 and~2, and Conjecture~3 in one reading, of Akers, Hern\'andez-Cuenca and Rath on the transfer of holographic entropy inequalities from the bulk to the boundary. The refutation is Li's. Here we ask which inequalities do pass. In the graph model of quantum extremal surfaces on a fixed slice, an inequality passes if it holds for boundary regions whenever it holds, with strong subadditivity, for all disjoint bulk regions. We show that one free bulk region decides the question, so that it becomes a finite list of linear programs. For three parties we give the complete answer. Monogamy of mutual information passes, as was known, but $I_3\le t\,[I(A{:}B)+I(A{:}C)+I(B{:}C)]$ fails for every $0<t<1/3$; for $t=1/7$ a state of 14 qutrits shows it. Ingleton's inequality passes, and so do the cyclic inequalities for 3, 5 and 7 parties. Of the five classes of inequalities that are new at five parties, two pass and three fail; the failure of one of the three is due to Li. Hence, in the graph model, Conjecture~1 is true for $n=2$ and false for every $n\ge3$ (for $n\ge4$ already by Li), and Conjecture~2 is true for $n\le4$ and, by Li, false for $n=5$. Time-dependent geometries are not covered.
+\end{abstract}
+
+\section{Introduction}
+\subsection{Credit}
+Yifeng Li \cite{Li} refuted Conjectures~1 and~2 of Akers, Hern\'andez-Cuenca and Rath \cite[Section~5]{AHR}, and Conjecture~3 (for $k=5$) in the reading in which its range of $n$ is not empty, with explicit states for four and five parties and with proofs in Lean~4. The first version of Li's paper has the time stamp 05:49 UTC, 23 December 2026. We found it on the evening of the same day, after we had the three-party state below. So the refutation of the conjectures is Li's, and we use Li's result for five parties. The question for a single inequality goes back to Akers, Engelhardt, Penington and Usatyuk \cite[Section~4.3]{AEPU}: does any inequality of the leading order cone extend to quantum corrections ``so long as the same inequality is satisfied by the bulk fields themselves''? In the graph model Li's examples answer it in the negative.
+
+\subsection{The question}
+In the prescription for quantum extremal surfaces the entropy of a boundary region is the minimum of area plus entropy of bulk matter. Without the matter term, the entropies obey the holographic inequalities: subadditivity, monogamy of mutual information, and further ones from five parties on \cite{B,HC}. With the matter term these can fail \cite[Proposition~1]{AHR}. Akers, Hern\'andez-Cuenca and Rath \cite{AHR} proved that monogamy holds on the boundary if it holds for all bulk regions, and that all holographic inequalities together also pass if the bulk obeys them for every number of parties. Their proof of the second statement chooses a contraction map for each inequality, and not every holographic inequality has one \cite{GHHS}. In the graph model the statement follows directly: a table $h$ that obeys all of them is the table of a graph with the labels $V$ \cite{B}, and joining this graph to the given one shows that $H$ is an RT table. They conjectured: \emph{(1)} each $n$-party inequality that is not stronger than the holographic ones passes by itself; \emph{(2)} the complete set of $n$-party holographic inequalities passes; \emph{(3)} the set for $k$ parties implies the sets for $n$ parties, $k\le n\le n_k$.
+
+\subsection{Setting}
+Let $L=\{1,\dots,n,O\}$, where $O$ is the purifier. For $n\le7$ we write $A,B,C,\dots$ for the parties. A \emph{table} on a finite set $M$ is a function $h$ on the subsets of $M$ with $h(\emptyset)=0$ and $h(W)=h(M\setminus W)$. It obeys \emph{strong subadditivity} (SSA) if $h(W_1)+h(W_2)\ge h(W_1\cap W_2)+h(W_1\cup W_2)$. Then $h\ge0$, since $2h(W)=h(W)+h(M\setminus W)\ge h(\emptyset)+h(M)=0$. The entropies of a pure state are such a table. For a map $\varphi\colon M\to L$ the \emph{grouped} table $h\circ\varphi^{-1}$ on $L$ is $X\mapsto h(\varphi^{-1}(X))$.
+
+The bulk is a finite set $V$ of sites with a table $h$ that obeys SSA, and a graph with weights $w\ge0$ on the edges of the vertex set $V\cup L$. A site is the smallest region of the model. It may carry many qudits, and these are never separated, as in \cite{Li}. The boundary table is
+\begin{equation}\label{H}H(X)=\min_{W\subseteq V}\bigl[\,h(W)+\cut_w(W\cup X)\,\bigr],\qquad X\subseteq L,\end{equation}
+where $\cut_w(Y)$ is the weight of the edges between $Y$ and its complement. This is the model of \cite[Section~5]{AHR} and \cite{Li}. The tables with $h=0$ are the \emph{RT tables}. We consider linear inequalities
+\begin{equation}\label{Q}Q(F)=\sum_la_lF(I_l)-\sum_rc_rF(J_r)\ \ge0,\qquad a_l,c_r>0,\end{equation}
+that are valid for all RT tables on $L$; the $I_l,J_r$ are distinct nonempty subsets of $\{1,\dots,n\}$. An \emph{instance} of $Q$ for a table $h$ on $M$ is $Q(h\circ\varphi^{-1})\ge0$ with some $\varphi\colon M\to L$; empty groups are allowed. \emph{$Q$ holds in the bulk} if all instances of $Q$ for $h$ on $V$ hold. \emph{$Q$ passes} if for all $V,h,w$: when $Q$ holds in the bulk, then $Q(H)\ge0$.
+
+If the bulk state is mixed, one site $\rho$ is a reference system. It is never in a homology region, so we join it to $O$, and only instances with $\varphi(\rho)=O$ are statements about disjoint bulk regions. We say that $Q$ \emph{passes strongly} if this weaker hypothesis suffices. Then $Q$ also passes: for a pure state take an empty reference system. All our positive results are of this kind.
+
+The definition allows all tables with SSA, not only tables of quantum states. So ``passes'' includes all quantum states. When we say that an inequality fails, we give a state of finitely many qudits; none of our negative results rests on an abstract table.
+
+\subsection{Results}
+Write $Yb$ for $Y\cup\{b\}$ and $T(X)=\min\{S(X),S(Xb)\}$, $X\subseteq L$, for a table $S$ on $L\cup\{b\}$.
+\begin{theorem}[one free region is enough]\label{crit}
+{\rm(a)} $Q$ passes if and only if for every table $S$ on the $n+2$ elements of $L\cup\{b\}$ that obeys SSA and all instances of $Q$, the table $T$ on $L$ obeys $Q$.
+{\rm(b)} This holds if and only if for each choice $x\in\{0,1\}^N$, one digit $x_l$ for each of the $N$ terms $I_l$, there are $0\le z_r\le c_r$ such that
+\begin{equation}\label{cert}\sum_la_lS(I_l\cup x_lb)-\sum_r\bigl[(c_r-z_r)S(J_r)+z_rS(J_rb)\bigr]\end{equation}
+is a combination with nonnegative coefficients of SSA terms and instances of $Q$. {\rm(c)} The same is true for ``passes strongly'' if only instances with $\varphi(O)=O$ are used in {\rm(a)} and {\rm(b)}.
+\end{theorem}
+So the question is a list of $2^N$ linear programs in $2^{n+1}-1$ variables. Area terms do not matter for it. If all programs are solvable, the solutions are a proof for all graphs and all states. If one is not, there is a counterexample $S$, but a priori only as an abstract table.
+
+Let $I_3(A{:}B{:}C)=S(A)+S(B)+S(C)-S(AB)-S(AC)-S(BC)+S(ABC)$. The cone of three-party RT tables has the seven facets $I(i{:}j)\ge0$, $ij$ one of the six pairs of $\{A,B,C,O\}$, and $-I_3\ge0$, in dimension seven \cite{B}. So every valid three-party inequality is a combination of mutual informations with nonnegative coefficients, and then it passes trivially, or a positive multiple of
+\begin{equation}\label{Qc}Q_c=-I_3(A{:}B{:}C)+\sum_{ij}c_{ij}I(i{:}j)\ \ge0,\qquad c_{ij}\ge0.\end{equation}
+\begin{theorem}[three parties]\label{three} $Q_c$ passes if and only if $\sum c_{ij}\ge1$, or in each of the four triangles of $\{A,B,C,O\}$ the largest of the three weights is at least the sum of the other two. In these cases it passes strongly. In all other cases it is violated for a product of GHZ states, Bell pairs and perfect tensors.\end{theorem}
+\begin{corollary}\label{amp} Exact monogamy $I_3\le0$ passes \cite[Proposition~2]{AHR}, and so does $I(A{:}B|C)\ge t\,I(A{:}B)$ for $0\le t\le1$. But $I_3\le t\,[I(A{:}B)+I(A{:}C)+I(B{:}C)]$ with $t\ge0$ passes only for $t=0$ and $t\ge1/3$. For each rational $0<t<1/3$ there is a product of GHZ states, Bell pairs and perfect tensors that obeys it for all disjoint bulk regions and gives
+\[I_3=\tfrac{4t}{3(1+t)}\,[I(A{:}B)+I(A{:}C)+I(B{:}C)]>t\,[\dots]\quad\text{on the boundary.}\]\end{corollary}
+\noindent\textbf{Example} ($t=1/7$, 14 qutrits). Take the four-party GHZ state on $A,B,C,O$, Bell pairs on $AO$, $BO$, $CO$, and the perfect tensor $\frac13\sum_{x,y}|x,y,x+y,x+2y\rangle$ on $b,A,B,C$. The bulk has the five sites $b,A,B,C,O$, and there $7I_3\le I(A{:}B)+I(A{:}C)+I(B{:}C)$ holds for all disjoint regions, that is, unions of sites. Glue $A,B,C,O$ to the boundary and leave $b$ free with zero area. Then in units of $\log3$ on the boundary $S(A)=S(B)=S(C)=3$, the pairs have entropy $4$, and $S(ABC)=4$. So $I_3=1$, each mutual information is $2$, and $7>6$. We do not claim that this state is the smallest.
+
+\begin{theorem}[Ingleton]\label{ing} Ingleton's inequality $I(A{:}B)\le I(A{:}B|C)+I(A{:}B|D)+I(C{:}D)$ passes strongly, in the graph model and also in the model with hyperedges.\end{theorem}
+This is \cite[(5.1)]{AHR}. It is valid for minimal cuts in hypergraphs \cite{BCHS}; see \cite{BH} for a weaker form from bit threads. The authors of \cite{AHR} wrote that, since the contraction map leads to a bulk inequality with 31 parties, ``it seems rather nontrivial to prove a result analogous to the one proved for MMI''. With Theorem~\ref{crit} it takes 14 short identities (Table~\ref{tab}).
+
+\begin{theorem}[cyclic inequalities]\label{cyc} Let $n=2k+1$, $I_i=\{i,\dots,i+k\}$ and $R_i=\{i+1,\dots,i+k\}$ modulo $n$. The inequality $\sum_iS(I_i)\ge\sum_iS(R_i)+S(\{1,\dots,n\})$ of \cite{B} passes strongly for $n=3,5,7$.\end{theorem}
+For $n=3$ this is monogamy. For $n=9$ our argument settles 509 of the 512 choices $x$. The choice $011011011$ and its rotations are open, so we have no result for $n=9$ or for all odd $n$.
+
+The cone for five parties has 372 facets in eight classes \cite{HC}: subadditivity (15), monogamy for two kinds of groups ($20+45$), and five new classes. Writing $X$ for $S(X)$, representatives are
+\begin{align*}
+F_1:&\ AD+BC+ABE+ACE+ADE+BDE+CDE\\&\qquad\ge A+B+C+D+AE+DE+BCE+ABDE+ACDE,\\
+F_2:&\ ABC+ABD+ACE+BCD+BCE\ \ge\ A+BC+BD+CE+ABCD+ABCE,\\
+F_3:&\ 3ABC+3ABD+ABE+ACD+3ACE+ADE+BCD+BCE+BDE+CDE\\&\qquad\ge 2AB+2AC+AD+AE+BC+2BD+2CE+DE+2ABCD+2ABCE+ABDE+ACDE,\\
+F_4:&\ 2ABC+ABD+ABE+ACD+ADE+BCE+BDE\\&\qquad\ge AB+AC+AD+BC+BE+DE+ABCD+ABCE+ABDE,\\
+F_5:&\ ABC+ABD+ABE+ACD+ACE+ADE+BCE+BDE+CDE\\&\qquad\ge AB+AC+AD+BE+CE+DE+BCD+ABCE+ABDE+ACDE,
+\end{align*}
+with 90, 72, 60, 60 and 10 members. $F_2$ is the cyclic inequality after a relabelling.
+\begin{theorem}[five parties]\label{five} {\rm(a)} $F_1$ and $F_2$ pass strongly, each from itself and SSA. {\rm(b)} $F_3$, $F_4$ and $F_5$ do not pass, even if the bulk obeys all five-party holographic inequalities for all groupings. For $F_4$ this is due to Li \cite{Li}.\end{theorem}
+So if the bulk obeys the five-party inequalities, the boundary inherits $15+20+45+90+72=242$ of the 372, and each of the other $130$ can fail.
+\begin{corollary}\label{conj} In the graph model Conjecture~1 of \cite{AHR} is true for $n=2$ and false for every $n\ge3$. Conjecture~2 is true for $n\le4$ and false for $n=5$ (Li). For $n\ge6$ Conjecture~2 is not settled by these results.\end{corollary}
+\begin{proof} For $n=2$ all valid inequalities are combinations of mutual informations with nonnegative coefficients, and $H$ obeys SSA. For $n=3$ see Corollary~\ref{amp}. An inequality that fails for $m$ parties also fails as an $n$-party inequality, $n>m$, that does not contain the other parties. So $n\ge4$ already follows from the four-party example of Li, and only $n=3$ is added here. For $n\le4$ all facets are subadditivity and monogamy \cite{B}, and monogamy passes \cite[Proposition~2]{AHR}.\end{proof}
+
+\subsection{Why some fail}
+In (\ref{H}) the boundary may use the free region $b$ for one term of the inequality and refuse it for another. A grouping in the bulk has to decide once on which side $b$ is. The perfect tensor on $b,A,B,C$ shows the difference: $T$ is 1 on the pairs $AB$, $AC$, $BC$, where the bulk value is 2 without $b$, and still 1 on $A$, $B$, $C$. Each grouping puts $b$ with one of $A,B,C,O$ and keeps some of the entropy of the pairs. For exact monogamy this gives no violation, because one SSA term pays for the difference. With weights, the same step costs $c_{AB}+c_{AC}$ and gains $c_{BC}$, which is the triangle condition.
+
+\section{Proof of Theorem \ref{crit}}
+\emph{If.} Put $S(W\cup X)=h(W)+\cut_w(W\cup X)$ on the subsets of $V\cup L$; here $h(W)=h(V\setminus W)$ makes $S$ a table. A cut function obeys SSA, so $S$ does. For $\varphi\colon V\cup L\to L$ the grouped cut function is the cut function of a graph with vertex set $L$, an RT table, so $Q\ge0$ on it. The grouped $h$ obeys $Q$ by assumption. So $S$ obeys SSA and all instances of $Q$, and $H(X)=\min_{W\subseteq V}S(W\cup X)$.
+
+Take this minimum one site at a time. For $v\in V$ let $S'(Y)=\min\{S(Y),S(Y\cup v)\}$ for $Y\not\ni v$. The complement exchanges the two entries, and $S'(\emptyset)=0$ since $S\ge0$; so $S'$ is a table. It obeys SSA: if the minima for $Y_1,Y_2$ are taken at $Y_1',Y_2'$, then
+\[S(Y_1')+S(Y_2')\ge S(Y_1'\cap Y_2')+S(Y_1'\cup Y_2')\ge S'(Y_1\cap Y_2)+S'(Y_1\cup Y_2).\]
+Let $\varphi$ map the remaining elements to $L$. Group $S$ by $\varphi$ and send $v$ to $b$. The result is a table on $L\cup\{b\}$ that obeys SSA and all instances of $Q$, because groupings compose, and its table $T$ is $S'\circ\varphi^{-1}$. By assumption $Q(S'\circ\varphi^{-1})\ge0$. So $S'$ obeys SSA and all instances of $Q$. After all sites are removed, $S'=H$.
+
+\emph{Only if.} Let $S$ obey SSA and all instances of $Q$, but $Q(T)<0$. Take $V=L\cup\{b\}$, $h=S$, join site $i$ to label $i$ with a weight larger than $2\max|S|$, and give $b$ no edges. Then $H=T$, so $Q$ does not pass.
+
+\emph{(b).} Let $K$ be the closed convex polyhedral cone of tables that obey SSA and all instances of $Q$. For $S\in K$, $T(I_l)=S(I_l\cup x_lb)$ for a suitable $x$ and $T(I_l)\le S(I_l\cup x_lb)$ for each $x$, while $c_rT(J_r)$ is the minimum of $(c_r-z_r)S(J_r)+z_rS(J_rb)$ over $0\le z_r\le c_r$. So (a) says that for each $x$ and each $S\in K$ some $z$ makes (\ref{cert}) nonnegative. If for some $x$ no $z$ makes (\ref{cert}) an element of the dual cone $K^*$, then the set of the functionals (\ref{cert}), $z$ in the box, is compact, convex and disjoint from the closed cone $K^*$. Since $K^{**}=K$, a separating functional is an $S\in K$ for which (\ref{cert}) is negative for all $z$, a contradiction. The converse is clear.
+
+\emph{(c).} Merge $\rho$ with the label $O$ at the start and remove the other sites one at a time. A grouping with $\varphi(O)=O$ then sends $\rho$ to $O$, so the grouped $h$ obeys $Q$ by the weaker hypothesis. Such groupings are closed under composition, and sending $v$ to $b$ leaves $O$ fixed. So the first part holds with these groupings only; at the end $\varphi$ is the identity of $L$. In the second part the site $O$ is the reference. In (b) only the cone $K$ is replaced by a larger one. \hfill$\square$
+
+If hyperedges replace edges, the same proof holds for each $Q$ that is valid for minimal cuts in hypergraphs.
+
+\section{Proof of Theorem \ref{three} and Corollary \ref{amp}}
+\emph{Large sum.} By the symmetry of $I_3$ under exchange with the purifier, $I(i{:}j)-I_3=I(i{:}j|k)\ge0$ for all pairs $ij$ of $\{A,B,C,O\}$. If $\sum c\ge1$, then $Q_c$ is a combination with nonnegative coefficients of such terms and mutual informations, and $H$ obeys SSA.
+
+\emph{Triangle condition.} Let $\sum c<1$. On tables
+\begin{equation}\label{pq}Q_c(F)=p_AF(BC)+p_BF(AC)+p_CF(AB)-\!\!\sum_{r\in\{A,B,C,O\}}\!\!q_rF(r),\end{equation}
+with $p_A=1-c_{BC}-c_{AO}$, $p_B=1-c_{AC}-c_{BO}$, $p_C=1-c_{AB}-c_{CO}$, and $q_r=1-(\text{sum of the weights at }r)$, all positive. Of the eight choices $x$ in Theorem~\ref{crit}(b), four are the instances in which $b$ is merged with $O$, $A$, $B$ or $C$. The other four are ``stars'', with left sides $S(rs)$, $s\ne r$, for a centre $r$. The form (\ref{pq}) is preserved by permutations of $A,B,C,O$ that also act on $c$. So let the centre be $O$ and let $c_{BC}$ be the largest weight of the triangle $ABC$. The instance with $Ab$ in place of $A$ is
+\[p_AS(AbO)+p_BS(BO)+p_CS(CO)\ \ge\ q_AS(Ab)+q_BS(B)+q_CS(C)+q_OS(O).\]
+Add $p_A$ times the SSA inequality $S(AO)+S(Ab)\ge S(A)+S(AbO)$:
+\[p_AS(AO)+p_BS(BO)+p_CS(CO)\ \ge\ (q_A-p_A)S(Ab)+p_AS(A)+q_BS(B)+q_CS(C)+q_OS(O).\]
+Here $q_A-p_A=c_{BC}-c_{AB}-c_{AC}\ge0$, so this is of the form required in Theorem~\ref{crit}(b). $O$ stays in the group of $O$ in all instances used, so $Q_c$ passes strongly.
+
+\emph{Failure.} Let $s=\sum c<1$ and let a triangle be strict: each of its weights is smaller than the sum of the other two. By symmetry it is $ABC$. Consider
+\[S=g\,\mathrm{GHZ}(A,B,C,O)+\mathrm{PT}(b,A,B,C)+\sum_{ij}m_{ij}\,\mathrm{Bell}(i,j),\qquad m_{ij}=M(1-c_{ij})>0,\]
+where GHZ is 1 on all regions except $\emptyset$ and the whole, and PT is the table of the four-party perfect tensor: 1 for one or three legs, 2 for two legs. $T$ has the same GHZ and Bell parts, and $T_{\rm PT}$ is $1$ on $A,B,C$ and on the pairs and $0$ on $O$. By (\ref{pq}),
+\[Q_c(T_{\rm PT})=t_0:=c_{AB}+c_{AC}+c_{BC}.\]
+If $b$ is merged with $A,B,C,O$, the values of $Q_c$ on PT are $2(c_{AB}+c_{AC})$, $2(c_{AB}+c_{BC})$, $2(c_{AC}+c_{BC})$ and $2$. The strict triangle and $s<1$ say that the least of them, $\mu$, is larger than $t_0$.
+
+Bell pairs, PT and GHZ on at most three labels are RT tables (star graphs), so a grouping for which $A,B,C,O$ do not get four different labels gives $Q_c\ge0$. Let now $A,B,C,O$ be mapped by a permutation $\pi$. The GHZ part gives $-g(1-s)$. The value of $Q_c$ on $\mathrm{Bell}(i,j)$ is $2c_{ij}$, so the Bell part gives $2M(s-\sum c\cdot(c\circ\pi))$, where the sum is over the six pairs. For $c\circ\pi=c$ this is $\beta=2M(s-\sum c^2)$, and the PT part is one of the four values above. Otherwise the Bell part is larger than $\beta$ by $2M(\sum c^2-\sum c\cdot(c\circ\pi))>0$, and the PT part is $\ge0$. Take $M$ so large that this excess is at least $\mu$ for all such $\pi$, and $g$ with $\beta+t_0<g(1-s)<\beta+\mu$. Then all instances hold and $Q_c(T)=\beta+t_0-g(1-s)<0$. All inequalities used here are strict or can be made strict, so $g$ and $m_{ij}$ can be taken rational, also for real $c$. A positive integer multiple of $S$ is the table of a product of GHZ states, Bell pairs and perfect tensors of qutrits. \hfill$\square$
+
+\emph{Corollary \ref{amp}.} The first claims are the cases of no weight and of one weight, since $I(A{:}B|C)-t\,I(A{:}B)=-I_3+(1-t)\,I(A{:}B)$. For $c_{AB}=c_{AC}=c_{BC}=t$ and other weights zero, the triangle $ABC$ is strict for $t>0$, and $\sum c=3t$. For $0<t<1/3$ put $s=(1-3t)/(4t)$ and
+\[S=\mathrm{GHZ}(A,B,C,O)+s\,[\mathrm{Bell}(A,O)+\mathrm{Bell}(B,O)+\mathrm{Bell}(C,O)]+s\,\mathrm{PT}(b,A,B,C).\]
+Again only permutations matter, and the GHZ part gives $-(1-3t)$. If $O$ is mapped to $O$, the PT part is at least $4ts=1-3t$. If $O$ is mapped to one of $A,B,C$, two of the three Bell pairs have weight $t$ and give $4ts=1-3t$. So all instances hold. On the boundary $I_3=1$ and each mutual information is $1+s=(1+t)/(4t)$. For $t=1/7$ we have $s=1$, the example. \hfill$\square$
+
+\section{Proofs of Theorems \ref{ing}, \ref{cyc} and \ref{five}}
+\emph{Ingleton.} Table~\ref{tab} gives for 14 choices $x$ the instances and SSA terms whose sum is of the form (\ref{cert}). The symmetries $A\leftrightarrow B$ and $C\leftrightarrow D$ carry them to all 32 choices. $O$ is never in one of the four places of an instance. SSA alone does not suffice. For example, for $x=00111$: half of $\Ing(bB,A;C,D)$, half of $\Ing(A,B;bD,C)$, $\frac12I(b{:}A|B)$ and $\frac12I(b{:}O|AD)$. \hfill$\square$
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}\toprule
+$x$ & sum & $x$ & sum\\\midrule
+00000 & $\Ing(A,B;C,D)$ & 00001 & $\Ing(A,B;C,D)+I(b{:}A|BD)$\\
+00011 & $\Ing(bB,A;C,D)+I(b{:}A|B)$ & 00101 & $\Ing(A,B;bD,C)$\\
+00110 & $\Ing(A,B;C,D)+I(b{:}O|AD)$ & 10000 & $\Ing(A,B;C,D)+I(b{:}D|AB)$\\
+10001 & $\Ing(bB,A;C,D)+I(b{:}C|B)$ & 10011 & $\Ing(bB,A;C,D)$\\
+10101 & $\Ing(A,B;bD,C)+I(b{:}O|AB)$ & 10111 & $\Ing(bB,A;C,D)+I(b{:}CO|AD)$\\[2pt]
+00111 & \multicolumn{3}{@{}l}{$\frac12\Ing(bB,A;C,D)+\frac12\Ing(A,B;bD,C)+\frac12I(b{:}A|B)+\frac12I(b{:}O|AD)$}\\[2pt]
+01111 & \multicolumn{3}{@{}l}{$\frac12\Ing(A,B;bC,D)+\frac12\Ing(A,B;bD,C)+\frac12I(b{:}O|AC)+\frac12I(b{:}O|AD)$}\\[2pt]
+10110 & \multicolumn{3}{@{}l}{$\frac12\Ing(bA,B;C,D)+\frac12\Ing(bB,A;C,D)+\frac12I(b{:}C|A)+\frac12I(b{:}O|AD)+\frac12I(b{:}D|B)$}\\[2pt]
+11111 & \multicolumn{3}{@{}l}{$\frac12\Ing(bA,B;C,D)+\frac12\Ing(bB,A;C,D)+\frac12I(b{:}O|AC)+\frac12I(b{:}O|AD)$}\\[2pt]
+\bottomrule\end{tabular}
+\caption{Certificates for Ingleton's inequality. $\Ing(A,B;C,D)$ is $S(AB)+S(AC)+S(AD)+S(BC)+S(BD)-S(A)-S(B)-S(CD)-S(ABC)-S(ABD)$; the digits of $x$ belong to $AB,AC,AD,BC,BD$. $I(X{:}Y|Z)=S(XZ)+S(YZ)-S(XYZ)-S(Z)$, and $S(X)=S(\text{complement})$.}\label{tab}
+\end{table}
+
+\emph{Cyclic inequalities.} Put $s_i=S(I_ib)-S(I_i)$, $r_i=S(R_ib)-S(R_i)$ and $t=S(\{1,\dots,n\}b)-S(\{1,\dots,n\})$. SSA gives
+\[r_i\ge s_i,\qquad r_i\ge s_{i+1},\qquad r_i\ge-s_{i+k+1},\qquad s_i\ge t.\]
+The first two hold since $R_i\subset I_i,I_{i+1}$. The third holds since $R_i$ is the complement of $I_{i+k+1}$ in $\{1,\dots,n\}$: $r_i+s_{i+k+1}=I(b{:}O|R_i)$. If $\sum x_i\le1$, take the instance with $b$ merged into $O$ and, if $x_i=1$, add $s_i\ge t$. Otherwise take the instance with $b$ merged into a party $j$. Its left side differs from $\sum S(I_i\cup x_ib)$ by terms $\pm s_i$, one for each $i$ with $[j\in I_i]\ne x_i$, and on its right side there are $k$ terms $r_m$, those with $j\in R_m$. It is enough to match the terms $\pm s_i$ with different $r_m$ such that one of the first three relations applies. This is possible for some $j$ for each $x$ when $n=3,5,7$. The matchings are listed in \texttt{certificates.json}, up to rotation and reflection 4, 8 and 18 identities with at most 1, 2 and 3 SSA terms. \hfill$\square$
+
+\emph{$F_1$ and $F_2$.} $F_2$ is Theorem~\ref{cyc} for $n=5$. For $F_1$ the 128 choices are covered by 56 identities in \texttt{certificates.json}, found by linear programming and checked exactly. Each has at most eight terms, and in each instance of $F_1$ that occurs $b$ is merged into a single one of $A,\dots,E,O$, so $O$ is never in one of the five groups. \hfill$\square$
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lp{13.6cm}@{}}\toprule
+$F_3$ & 804 qudits, sides $3932<3948$. Group: identity, $(BC)(DE)$.\\
+& GHZ: $bABC$ 8, $ABEO$ 8, $ADEO$ 2, $BCDE$ 2. AME$_4$: $bABD$ 7, $bABE$ 1, $bADE$ 2, $bBCD$ 1, $bBCO$ 3, $bBDO$ 4, $bDEO$ 25, $ABCD$ 16, $ABCO$ 4, $ABDE$ 3, $ABDO$ 6, $BCDO$ 1, $BDEO$ 3. AME$_6$: $bABDEO$ 2, $bBCDEO$ 1.\\\midrule
+$F_4$ & 7224 qudits, sides $17208<17568$. Group of order 6: $(A,B,C,D,E,O)\mapsto ABCDEO$, $ACBDOE$, $BACEDO$, $BCAEOD$, $CABODE$, $CBAOED$.\\
+& GHZ: $bABC$ 6, $bABO$ 42, $ABDO$ 12. AME$_4$: $bABD$ 30, $bAEO$ 6, $bDEO$ 82, $ABCD$ 63, $ABDE$ 15. AME$_6$: $bABDEO$ 30.\\\midrule
+$F_5$ & 6336 qudits, sides $17104<17424$. Group of order 4 generated by $(BC)$ and $(EO)$.\\
+& Bell: $bD$ 16. GHZ: $bBCD$ 36, $ABCD$ 26, $BCDE$ 2. AME$_4$: $bBCE$ 14, $bDEO$ 86, $ABCE$ 37, $ABDE$ 22, $BCEO$ 6. AME$_6$: $bBCDEO$ 8. Codes with one qudit on each of $b,A,B,C,D,E,O$ and columns (110, 024, 012, 011, 001, 121, 313) 64, (20, 22, 32, 13, 02, 01, 20) 8, (200, 022, 130, 002, 020, 204, 000) 12.\\\bottomrule
+\end{tabular}
+\caption{Bulk states for Theorem~\ref{five}(b): qudits of dimension 5 on the seven sites $b,A,B,C,D,E,O$. A code stands for the uniform superposition of its words over $\mathbb F_5$. GHZ is the code of four equal digits; AME$_4$ has the columns $(1,0),(0,1),(1,1),(1,2)$ and AME$_6$ the columns $(1,t,t^2)$, $t=0,\dots,4$, and $(0,0,1)$. Each block is taken with the multiplicity shown for every relabelling in the group. The sides are those of the inequality on the boundary, in units of $\log5$.}\label{states}
+\end{table}
+\emph{$F_3$, $F_4$ and $F_5$.} The states are in Table~\ref{states}; for $F_4$ Li \cite{Li} has a much smaller state, of 76 qutrits. As in Theorem~\ref{crit}, $A,\dots,E,O$ are glued to their labels and $b$ is free without edges. The entropies are ranks: for a code with generator matrix $G$, $S(X)=\operatorname{rank}G_X+\operatorname{rank}G_{X^c}-\operatorname{rank}G$. All instances of all eight classes were checked in integers, for all $6^7$ maps of $b,A,\dots,E,O$ to the labels. They hold, and the boundary values of $F_3,F_4,F_5$ are $-16$, $-360$ and $-320$. The states were found by linear programming over blocks of this kind; we do not claim that they are small. \hfill$\square$
+
+\section{From graphs to a fixed slice}\label{slice}
+Let $\Sigma$ be a compact slice, with a cutoff near the boundary. Its boundary is divided into regions $A_1,\dots,A_n$ and the rest, $O$. A bulk region is \emph{admissible for} $X\subseteq\{1,\dots,n\}$ if it has finite perimeter and its trace on the boundary of $\Sigma$ is, up to null sets of the boundary, the union of the $A_i$, $i\in X$. For a region with piecewise smooth boundary the trace is the part of $\bd\Sigma$ that it meets, and the trace of a union, intersection or complement is the union, intersection or complement of the traces. Let
+\[S_\Sigma(X)=\inf_r\Bigl[\frac{\operatorname{Area}(\bd r)}{4G}+S_{\rm bulk}(r)\Bigr],\]
+where $r$ runs over the admissible regions for $X$ and $\bd r$ is the part of its boundary inside $\Sigma$. We assume that the regulated entropies $S_{\rm bulk}$ of bulk regions are finite entropies of one state, so that they obey SSA, and that for each $i$ there is an admissible region $q_i$ for $\{i\}$.
+\begin{proposition}\label{fixed} If $Q$ passes strongly and holds for $S_{\rm bulk}$ and all disjoint bulk regions of finite perimeter, then $Q(S_\Sigma)\ge0$. If the bulk state is pure, ``passes'' is enough, with the hypothesis for all partitions of $\Sigma$ into regions for $1,\dots,n,O$.\end{proposition}
+\begin{proof} Let $\eps>0$. For each term $I_l$ on the left of (\ref{Q}) choose an admissible $r_l$ whose value is at most $S_\Sigma(I_l)+\eps$. Cut $\Sigma$ along all $r_l$ and all $q_i$ into finitely many cells, the atoms of the algebra of sets that they generate. Since each $q_i$ meets the boundary in $A_i$, each cell meets it, up to null sets, in a part of a single $A_i$, in a part of $O$, or not at all.
+
+Let the cells be the sites $V$, with one more site $\rho$ for a reference system if the state is mixed. Let $h(W)$ be $S_{\rm bulk}$ of the union of the cells in $W$ if $\rho\notin W$, and $h(W)=h(V\setminus W)$ if $\rho\in W$. The edge between two cells gets the weight $1/(4G)$ times the area of their contact surface. A cell that meets $A_i$ is joined to the label $i$; the cells that meet $O$, and $\rho$, are joined to $O$. The weight of these edges is larger than area$/(4G)$ plus entropy of every union of cells. A minimum in (\ref{H}) does not cut them, because the union of the $q_i$, $i\in X$, is a union of cells and admissible for $X$. The area of the boundary of a union of cells is the sum of the contact areas between cells inside and outside; for piecewise smooth surfaces this is clear, and for sets of finite perimeter it follows, in charts, from the local structure of Caccioppoli partitions \cite[Theorem~4.17]{AFP}. So, for $X\subseteq\{1,\dots,n\}$, the boundary table $H$ of this graph is the minimum of area plus entropy over those admissible regions for $X$ that are unions of cells.
+
+Hence $H(J_r)\ge S_\Sigma(J_r)$ for the terms on the right. For the terms on the left, $r_l$ is a union of cells, so $H(I_l)\le S_\Sigma(I_l)+\eps$. By assumption $Q$ holds in the bulk of the graph, so $Q(H)\ge0$. Therefore
+\[Q(S_\Sigma)=\sum_la_lS_\Sigma(I_l)-\sum_rc_rS_\Sigma(J_r)\ \ge\ Q(H)-\eps\sum_la_l\ \ge\ -\eps\sum_la_l ,\]
+and $\eps\to0$.\end{proof}
+Only the left side has to be cut, and minimisers need not exist or be unique. Cutting along the regions of the left side is the step of \cite[Section~3]{AHR}; here the graph model takes the place of the contraction map.
+
+\textbf{Limits.} The proposition needs one slice for all regions. This is so in static or time-reflection symmetric situations in which the quantum extremal surfaces lie on the symmetric slice and minimise there. In a time-dependent geometry the surfaces of different regions lie in general on different slices, and nothing is shown here for that case. The counterexamples are statements about the graph model, in which the qudits on one site stay together. If the GHZ qudits were regions of their own, the inequality of the 14-qutrit example, and for Table~\ref{states} monogamy, would already fail in the bulk. We have not built a geometry with such bulk matter, although nothing in them needs a fine-tuned area: in the example of 14 qutrits an edge of weight $1/100$ between $b$ and $O$ still leaves a violation, $-89/100$ instead of $-1$ for $\sum I-7I_3$. The results do not say that a holographic theory violates monogamy.
+
+\section*{How each statement is proved}
+{\small\begin{tabular}{@{}>{\raggedright}p{4.4cm}>{\raggedright}p{5.2cm}p{6cm}@{}}\toprule
+Statement & Proof & Program (exact arithmetic)\\\midrule
+Theorem \ref{crit}, Proposition \ref{fixed}, Corollary \ref{conj} & by hand; Corollary \ref{conj} uses \cite{AHR,B,Li} & none\\
+Theorem \ref{three}, Corollary \ref{amp} & by hand & \texttt{check\_three.py}, a test; the 14 qutrits: \texttt{check\_states.py}\\
+Theorem \ref{ing} & 14 identities, Table \ref{tab} & \texttt{check\_certificates.py}\\
+Theorem \ref{cyc} & by hand up to the matchings, which are 30 exact identities & \texttt{check\_certificates.py}\\
+Theorem \ref{five}(a) & computer, 56 identities for $F_1$ & \texttt{check\_certificates.py}\\
+Theorem \ref{five}(b) & computer, states of Table \ref{states} & \texttt{check\_states.py}\\\bottomrule
+\end{tabular}}
+
+\medskip\noindent The programs are in the folder \texttt{programs} of the repository\\ \url{https://github.com/arhancanli/quantavane-bulk-entropy-inequalities}. They need only Python, use integers and fractions, and contain controls, that is, wrong statements that they have to reject. The states of Table~\ref{states} and the identities behind Theorems~\ref{ing}, \ref{cyc} and~\ref{five}(a) were each checked by two programs written separately; the folder contains one of them.
+
+\section*{Earlier work}
+We have not found Theorems \ref{crit}--\ref{five}, apart from monogamy and $F_4$, in the literature. We searched on 23 and 24 December 2026: the 38 papers that cite \cite{AHR} on INSPIRE by title and 13 of them in full text, arXiv titles of December 2026 in four categories and of October and November 2026 in hep-th, Zenodo, HAL, DataCite, Crossref, GitHub and hexagonmath.org. OpenAlex, Semantic Scholar and OSF refused our queries, so the search is not complete. Related: a sufficient condition for all holographic inequalities, extensive mutual information of the bulk \cite{AMM}; and the convolution of polymatroids, an operation of a similar kind as $S\mapsto T$, for classical entropies \cite{MC}, of which we have read only the abstract. Li \cite{Li} has the formula for one free site for the five-party table there.
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{AMM} C.~A.~Ag\'on, J.~Molina-Vilaplana, J.~Moreno, Monogamous quantum corrections to holographic mutual information, arXiv:2610.00670.
+\bibitem{AEPU} C.~Akers, N.~Engelhardt, G.~Penington, M.~Usatyuk, Quantum maximin surfaces, JHEP 08 (2020) 140, arXiv:1912.02799.
+\bibitem{AHR} C.~Akers, S.~Hern\'andez-Cuenca, P.~Rath, Quantum extremal surfaces and the holographic entropy cone, JHEP 11 (2021) 177, arXiv:2108.07280.
+\bibitem{AFP} L.~Ambrosio, N.~Fusco, D.~Pallara, Functions of Bounded Variation and Free Discontinuity Problems, Oxford University Press, 2000.
+\bibitem{BCHS} N.~Bao, N.~Cheng, S.~Hern\'andez-Cuenca, V.~P.~Su, The quantum entropy cone of hypergraphs, SciPost Phys.\ 9 (2020) 067, arXiv:2002.05317.
+\bibitem{BH} N.~Bao, J.~Harper, Bit threads on hypergraphs, arXiv:2012.07872.
+\bibitem{B} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully, M.~Walter, The holographic entropy cone, JHEP 09 (2015) 130, arXiv:1505.07839.
+\bibitem{GHHS} G.~Grimaldi, M.~Headrick, V.~E.~Hubeny, P.~Shteyner, Real contraction maps and holographic entropy inequalities, arXiv:2612.19239.
+\bibitem{HC} S.~Hern\'andez-Cuenca, The holographic entropy cone for five regions, Phys.\ Rev.\ D 100 (2019) 026004, arXiv:1903.09148.
+\bibitem{Li} Y.~Li, In the graph model, holographic entropy inequalities satisfied by every bulk grouping can fail on the boundary, Zenodo, doi:10.5281/zenodo.25553826 (all versions), first version 23 December 2026, 05:49 UTC. We read the version of 10:34 UTC, doi:10.5281/zenodo.25561997.
+\bibitem{MC} F.~Mat\'u\v s, L.~Csirmaz, Entropy region and convolution, IEEE Trans.\ Inform.\ Theory 62 (2016) 6007--6018, arXiv:1310.5957.
+\end{thebibliography}
+\end{document}
