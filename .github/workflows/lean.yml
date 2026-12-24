@@ -1,0 +1,28 @@
+name: Lean
+on:
+  push:
+    paths: ['lean/**', '.github/workflows/lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# lean/check.sh prints the versions, searches for gaps, builds all files, prints the axioms of the main theorems and replays all files
+# through the kernel. It prints exactly one RESULT line and ends with exit code 1 if a check fails.
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Theorem 9 for entropy tables, without Step 3, and the toric inequalities
+        run: |
+          bash check.sh | tee "$RUNNER_TEMP/check.txt"
+          test "$(grep -c '^RESULT' "$RUNNER_TEMP/check.txt")" = 1
+          grep -qx 'RESULT ALL LEAN CHECKS PASSED' "$RUNNER_TEMP/check.txt"

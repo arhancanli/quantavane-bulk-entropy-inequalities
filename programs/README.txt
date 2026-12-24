@@ -1,11 +1,11 @@
 Programs for "Which entropy inequalities pass from bulk matter to the boundary? In the graph model the complete set
-of n-party holographic inequalities passes only for n <= 4" (Arhan Canli, Quantavane), version 3.0
+of n-party holographic inequalities passes only for n <= 4" (Arhan Canli, Quantavane), version 3.1
 https://github.com/arhancanli/quantavane-bulk-entropy-inequalities
 
 Python 3.9 or newer, exact arithmetic only. Programs 1, 2, 3, 7 and 9 need only the standard library, 4, 5, 6, 8, 10 and 11 also numpy, 11 also
 python-flint, 5 a C compiler.
 Run them inside this folder; each needs less than two minutes. Programs 1 to 3 are those of version 1.0, 4 to 9 of
-version 2.0; 10 and 11 are new.
+version 2.0; 10 and 11 of version 3.0. Version 3.1 has the same programs; its Lean files are in ../lean.
 The last line is RESULT ALL CHECKS PASSED, or the number of failed checks and an exit code different from zero.
 ./run_and_check.sh COMMAND runs a program and fails unless this line is in the output and no check failed.
 Each program contains controls: wrong statements that it has to reject.
