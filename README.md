@@ -1,7 +1,7 @@
 # Which entropy inequalities pass from bulk matter to the boundary?
 ### In the graph model the complete set of n-party holographic inequalities passes only for n ≤ 4
 
-**Arhan Canli** (Quantavane). Preprint, version 3.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 3.1.2, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 **Credit.** The conjectures of Akers, Hernández-Cuenca and Rath ([arXiv:2108.07280](https://arxiv.org/abs/2108.07280), Section 5) were refuted first, in the graph model, by **Yifeng Li** ([doi:10.5281/zenodo.25553826](https://doi.org/10.5281/zenodo.25553826), 23 December 2026, with proofs in Lean 4): Conjecture 1 with a four-party state, which covers every n ≥ 4; Conjecture 2 for n = 5 with a state of 76 qutrits; and Conjecture 3 for k = 5 in the reading in which its range of n is not empty. The refutation is Li's. What we add to it is n = 3 in Conjecture 1, every n ≥ 6 in Conjecture 2, a proof by hand for all n ≥ 5, and the consequences for Conjecture 3. The step that two of n + 2 sites get the same label is Li's, and so is the use of star graphs for the united sites (for n = 5). The question for a single inequality goes back to Akers, Engelhardt, Penington and Usatyuk ([arXiv:1912.02799](https://arxiv.org/abs/1912.02799), Section 4.3); in the graph model Li's examples answer it in the negative. We also ask which single inequalities do pass.
 
@@ -38,7 +38,7 @@ New in 3.1 is the folder [`lean`](lean/README.md) with a proof in Lean 4 (versio
 
 ## Limits
 - Time-dependent geometries are not covered.
-- The counterexamples are states and graphs. The qudits on one site are never separated; if they could be regions of their own, a GHZ state would already violate monogamy in the bulk. We know no local matter fields with such entropies.
+- The counterexamples are states and graphs. The qudits on one site are never separated; if they could be regions of their own, a GHZ state would already violate monogamy in the bulk. We know no local matter fields with such entropies. The later paper [quantavane-bulk-matter-entropy](https://github.com/arhancanli/quantavane-bulk-matter-entropy) treats particles on a hyperbolic disc and a free scalar field on AdS₃ in place of the sites, with an error or for restricted bulk regions, and shows that for up to four parties an error in the bulk passes to the boundary with factor one.
 - Nothing here says that a holographic theory violates monogamy.
 - For a violation at order G^0 the areas alone must saturate the inequality at order 1/G; competing surfaces need not have equal areas. Section 7 gives a geometry with this property for the state of result 4 (a wormhole with three horizons and seven copies of AdS, violation log 7). It is an argument with stated assumptions, not a proof.
 - The states are not claimed to be small. For general n the state of the main result is explicit only up to a multiplicity, for which we have a crude bound. For n = 5, 6, 7, 8 there are explicit states of 1235, 2976, 10397 and 23994 qudits, checked by a program.
@@ -59,7 +59,7 @@ New in 3.1 is the folder [`lean`](lean/README.md) with a proof in Lean 4 (versio
 | Last paragraph of Section 6.4 (the cyclic inequality for nine parties) | by hand, except one matrix rank (1021), two programs | `check_stars9.py`; `check_rank.py` |
 | Section 7 (geometry) | an argument with assumptions, not a proof | `check_wormhole.py` (the numbers) |
 
-Statements 1 to 11 keep the numbers of version 2.0. Theorem 9, there for n = 9 only, now holds for every n ≥ 5; Lemma 12 and Proposition 13 were new in 3.0. Version 3.1 adds Section 6.5 and the folder `lean`; no statement has changed.
+Statements 1 to 11 keep the numbers of version 2.0. Theorem 9, there for n = 9 only, now holds for every n ≥ 5; Lemma 12 and Proposition 13 were new in 3.0. Version 3.1 adds Section 6.5 and the folder `lean`; no statement has changed. Version 3.1.1 added the file `lean/lake-manifest.json`. Version 3.1.2 (24 December 2026) adds pointers to [quantavane-bulk-matter-entropy](https://github.com/arhancanli/quantavane-bulk-matter-entropy); no statement has changed.
 
 Python 3.9 or newer, exact arithmetic only. `check_cyclic.py`, `check_enum.py`, `check_state9.py`, `check_rank.py`, `check_five_or_more.py` and `check_state_n.py` need numpy, `check_state_n.py` also python-flint, and `check_enum.py` a C compiler; the others need only the standard library. Each program ends with one line `RESULT ALL CHECKS PASSED`. Details are in `programs/README.txt`.
 
