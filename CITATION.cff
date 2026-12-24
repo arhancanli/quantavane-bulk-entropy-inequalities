@@ -1,18 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this paper or the programs, please cite them as below. The conjectures discussed here were refuted by Y. Li, doi:10.5281/zenodo.25553826; please cite that paper for the refutation."
-title: "Which entropy inequalities pass from bulk matter to the boundary? A finite criterion, three parties, and Ingleton's inequality"
+title: "Which entropy inequalities pass from bulk matter to the boundary? In the graph model the cyclic inequalities pass for 3, 5 and 7 regions and fail for every larger odd number"
 authors:
   - family-names: Canli
     given-names: Arhan
     affiliation: Quantavane
     email: arhan@quantavane.com
 date-released: 2026-12-24
-version: "1.0"
+version: "2.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-bulk-entropy-inequalities"
 preferred-citation:
   type: article
-  title: "Which entropy inequalities pass from bulk matter to the boundary? A finite criterion, three parties, and Ingleton's inequality"
+  title: "Which entropy inequalities pass from bulk matter to the boundary? In the graph model the cyclic inequalities pass for 3, 5 and 7 regions and fail for every larger odd number"
   authors:
     - family-names: Canli
       given-names: Arhan
