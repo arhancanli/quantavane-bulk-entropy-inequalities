@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Theorem 9, first program (numpy). Exact rank of the star graphs on the face of the extended cyclic inequality.   check_rank.py N G1 G2 ...   (gaps of P around the N-cycle)
+"""Section 6.4, last paragraph (cyclic inequality for nine parties), with numpy. Exact rank of the star graphs on the face of the extended cyclic inequality.   check_rank.py N G1 G2 ...   (gaps of P around the N-cycle)
 Sites: edges e_0..e_(N-1) of an odd cycle, b, O.  M_m = {e_(m+1), e_(m+3), .., e_(m+N-2)}.
 Form  J = sum_(m not in P) [S(M_m O)-S(M_m)] + sum_(m in P) [S(M_m b O)-S(M_m b)] - S(O).
 Star with leg weights w: S(X) = min(w(X), w(rest)) (perfect tensor with w(all) legs, or a minimal cut).

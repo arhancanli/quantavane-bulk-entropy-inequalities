@@ -26,8 +26,8 @@ jobs:
         run: ./run_and_check.sh python3 check_states.py
       - name: Three parties (Theorem 2, Corollary 3), exact, with controls
         run: ./run_and_check.sh python3 check_three.py
-      - name: Install numpy
-        run: pip install numpy==2.1.3
+      - name: Install numpy and python-flint
+        run: pip install numpy==2.1.3 python-flint==0.8.0
       - name: Cyclic inequalities, tests of the proofs by hand (Theorems 5(a) and 10)
         run: ./run_and_check.sh python3 check_cyclic.py
       - name: State of 268 qudits, bulk, C program (Theorem 5(b))
@@ -36,9 +36,13 @@ jobs:
           ./run_and_check.sh python3 check_enum.py
       - name: State of 268 qudits, bulk and boundary, second program (Theorem 5(b))
         run: ./run_and_check.sh python3 check_state9.py
-      - name: Rank 1021 of the stars in stars9.json (Theorem 9)
+      - name: Theorem 9 for every n from 5 on, tests of every step of the proof, exact, with controls
+        run: ./run_and_check.sh python3 check_five_or_more.py
+      - name: Explicit states for n = 5, 6, 7, 8, from the state to the boundary, exact, with controls (Section 6.4)
+        run: ./run_and_check.sh python3 check_state_n.py
+      - name: Rank 1021 of the stars in stars9.json (cyclic inequality for nine parties, Section 6.4)
         run: ./run_and_check.sh python3 check_stars9.py
-      - name: Rank 1021, second program with its own stars (Theorem 9)
+      - name: Rank 1021, second program with its own stars (Section 6.4)
         run: ./run_and_check.sh python3 check_rank.py 9 3 3 3
       - name: Contact areas and the numbers of Section 7
         run: ./run_and_check.sh python3 check_wormhole.py

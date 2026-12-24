@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Theorem 9: the stars of stars9.json. Standard library only, exact.
+"""Section 6.4, last paragraph (cyclic inequality for nine parties): the stars of stars9.json. Standard library only, exact.
 Sites A0..A8, b, O. Star with weights w: S(X) = min(w(X), w(rest)). Form J = sum_(m=1,2,4,5,7,8) [S(M_m O) - S(M_m)] + sum_(m=0,3,6) [S(M_m b O) - S(M_m b)] - S(O),
 M_m = {e_(m+1), e_(m+3), e_(m+5), e_(m+7)}, party A_j = edge e_(2j) of the nine-cycle.
 Checks: 1021 weight vectors; J = 0 and I(b:O) = 0 on every star; the 1021 tables are linearly independent modulo the prime 1000003, hence over the rationals;

@@ -1,9 +1,11 @@
-Programs for "Which entropy inequalities pass from bulk matter to the boundary? In the graph model the cyclic inequalities pass for 3, 5
-and 7 regions and fail for every larger odd number" (Arhan Canli, Quantavane), version 2.0
+Programs for "Which entropy inequalities pass from bulk matter to the boundary? In the graph model the complete set
+of n-party holographic inequalities passes only for n <= 4" (Arhan Canli, Quantavane), version 3.0
 https://github.com/arhancanli/quantavane-bulk-entropy-inequalities
 
-Python 3.9 or newer, exact arithmetic only. Programs 1, 2, 3, 7 and 9 need only the standard library, 4, 5, 6 and 8 also numpy, 5 a C compiler.
-Run them inside this folder; each needs less than two minutes. Programs 1 to 3 are those of version 1.0; 4 to 9 are new.
+Python 3.9 or newer, exact arithmetic only. Programs 1, 2, 3, 7 and 9 need only the standard library, 4, 5, 6, 8, 10 and 11 also numpy, 11 also
+python-flint, 5 a C compiler.
+Run them inside this folder; each needs less than two minutes. Programs 1 to 3 are those of version 1.0, 4 to 9 of
+version 2.0; 10 and 11 are new.
 The last line is RESULT ALL CHECKS PASSED, or the number of failed checks and an exit code different from zero.
 ./run_and_check.sh COMMAND runs a program and fails unless this line is in the output and no check failed.
 Each program contains controls: wrong statements that it has to reject.
@@ -45,13 +47,27 @@ Each program contains controls: wrong statements that it has to reject.
    Controls: the GHZ state alone, and states with one perfect tensor left out, violate the bulk inequalities.
 
 7. python3 check_stars9.py                                                               data: stars9.json
-   Theorem 9, step 1: 1021 stars with J = 0 and I(b:O) = 0, tables of rank 1021 modulo 1000003.
+   Section 6.4, last paragraph (cyclic inequality for nine parties): 1021 stars with J = 0 and I(b:O) = 0, tables of rank 1021 modulo 1000003.
    Controls: a dependent table does not raise the rank, two other tables do; a star with J different from 0 is recognised.
 
 8. python3 check_rank.py 9 3 3 3
-   Theorem 9, step 1, written separately: finds its own stars and computes the rank modulo 32749 in another elimination order.
+   The same rank, written separately: finds its own stars and computes the rank modulo 32749 in another elimination order.
 
 9. python3 check_wormhole.py                                                             data: state9.json
    Section 7 and the contact areas of Section 6.3: the violation is -1 for equal areas from 11 on and for large unequal areas that obey the
    triangle inequalities; the areas alone saturate the inequality; random entropies of fields on the wormhole cancel. It checks the numbers of
    Section 7, not its physical assumptions. Control: areas without a triangle give no violation.
+
+10. python3 check_five_or_more.py
+   Theorem 9 for every n from 5 on, Lemma 12 and Proposition 13, which are proved by hand: tests of every step. The facts on matchings and sides
+   (length 3 to 15); Lemma 12 for all triples; Proposition 13 as a matrix rank for lengths 3, 5, 7; step 1 as a statement on spans, for all pairs
+   of sites (n = 5, 6, 7) and for two free sites with all choices of the second triple for length 3 and four choices for length 5; step 4 for n = 5, .., 13 with one five-party inequality
+   and for n = 7, .., 10 with a seven-party one. Controls: a wrong partner, a form without the free site, and the null tables of one free site
+   alone are rejected.
+
+11. python3 check_state_n.py [n ...]                                                     data: inequalities.json
+   The explicit states for n = 5, 6, 7, 8 of Section 6.4, written separately and without Proposition 13. Entropies from ranks of Reed-Solomon
+   codes; for every pair of sites an exact decomposition of the united table into stars and Bell pairs with positive coefficients, checked on
+   every region; the boundary table as the minimum over all sets of sites; for n = 5 also all eight classes of five-party inequalities for all
+   6^7 maps. The program uses Bell pairs in place of the edges of a free site; the boundary table is the same.
+   Controls: without the GHZ state there is no violation; the GHZ state alone violates the bulk inequalities.
